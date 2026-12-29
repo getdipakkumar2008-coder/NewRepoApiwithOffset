@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "PostsManagement",
+      "Group": "Servers",
+      "Host": "localhost",
+      "Port": 5434,
+      "MaintenanceDB": "PostsManagementDb",
+      "Username": "postsapp",
+      "SSLMode": "prefer",
+      "ConnectionParameters": { "sslmode": "prefer" }
+    }
+  }
+}

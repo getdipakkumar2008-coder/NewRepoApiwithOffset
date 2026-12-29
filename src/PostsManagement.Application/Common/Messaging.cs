@@ -1,0 +1,11 @@
+namespace PostsManagement.Application.Common;
+
+public interface IQueryHandler<in TQuery, TResult>
+{
+    Task<TResult> HandleAsync(TQuery query, CancellationToken cancellationToken);
+}
+
+public interface ICommandHandler<in TCommand, TResult>
+{
+    Task<TResult> HandleAsync(TCommand command, CancellationToken cancellationToken);
+}

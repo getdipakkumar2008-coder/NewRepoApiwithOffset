@@ -1,0 +1,496 @@
+{
+  "info": {
+    "name": "Posts Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5175"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pagination",
+      "item": [
+        {
+          "name": "AC-1 first page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=0&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(10);",
+                  "  pm.expect(b.pagination.offset).to.eql(0);",
+                  "  pm.expect(b.pagination.limit).to.eql(10);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(true);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(false);",
+                  "});",
+                  "pm.collectionVariables.set('page1', JSON.stringify(b.data.map(p => p.id)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-2 second page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=10&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(10);",
+                  "  pm.expect(b.pagination.offset).to.eql(10);",
+                  "  pm.expect(b.pagination.limit).to.eql(10);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(true);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(true);",
+                  "});",
+                  "pm.collectionVariables.set('page2', JSON.stringify(b.data.map(p => p.id)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "third page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=20&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(10);",
+                  "  pm.expect(b.pagination.offset).to.eql(20);",
+                  "  pm.expect(b.pagination.limit).to.eql(10);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(true);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(true);",
+                  "});",
+                  "pm.collectionVariables.set('page3', JSON.stringify(b.data.map(p => p.id)));",
+                  "const ids = [1, 2, 3].flatMap(n => JSON.parse(pm.collectionVariables.get('page' + n)));",
+                  "pm.test('AC-8 no duplicates', () => pm.expect(new Set(ids).size).to.eql(30));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "limit 50",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=0&limit=50",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(50);",
+                  "  pm.expect(b.pagination.offset).to.eql(0);",
+                  "  pm.expect(b.pagination.limit).to.eql(50);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(true);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-3 last page",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=490&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(10);",
+                  "  pm.expect(b.pagination.offset).to.eql(490);",
+                  "  pm.expect(b.pagination.limit).to.eql(10);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(false);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-4 beyond the end",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=500&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test('page', () => {",
+                  "  pm.expect(b.data.length).to.eql(0);",
+                  "  pm.expect(b.pagination.offset).to.eql(500);",
+                  "  pm.expect(b.pagination.limit).to.eql(10);",
+                  "  pm.expect(b.pagination.totalRecords).to.eql(500);",
+                  "  pm.expect(b.pagination.hasNextPage).to.eql(false);",
+                  "  pm.expect(b.pagination.hasPreviousPage).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-5 negative offset",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=-1&limit=10",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-6 zero limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=0&limit=0",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-7 limit too large",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=0&limit=500",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "EC-05 non-numeric offset",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?offset=abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-9 category",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?category=Science",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('total', () => pm.expect(pm.response.json().pagination.totalRecords).to.eql(59));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-10 published",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?isPublished=true",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('total', () => pm.expect(pm.response.json().pagination.totalRecords).to.eql(397));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AC-11 combined",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?category=Science&isPublished=false",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('total', () => pm.expect(pm.response.json().pagination.totalRecords).to.eql(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid isPublished",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts?isPublished=yes",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CRUD",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/posts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman post\",\n  \"body\": \"Created by the collection.\",\n  \"author\": \"Tester\",\n  \"category\": \"Technology\",\n  \"isPublished\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set('postId', pm.response.json().id);",
+                  "pm.test('location', () => pm.response.to.have.header('Location'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "get one",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts/{{postId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/posts/{{postId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated\",\n  \"body\": \"Created by the collection.\",\n  \"author\": \"Tester\",\n  \"category\": \"Technology\",\n  \"isPublished\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('title', () => pm.expect(pm.response.json().title).to.eql('Updated'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid create",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/posts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"body\": \"Created by the collection.\",\n  \"author\": \"Tester\",\n  \"category\": \"Technology\",\n  \"isPublished\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/posts/{{postId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "get deleted",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/posts/{{postId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
